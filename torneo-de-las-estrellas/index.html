@@ -24,8 +24,8 @@ html,body{margin:0;background:var(--bg);color:var(--navy);font:500 16px/1.4 var(
 .ev{border-radius:22px;padding:18px 18px 16px;color:#fff;background:radial-gradient(120% 90% at 85% 0%,rgba(55,199,246,.35),transparent 55%),linear-gradient(155deg,#0E3A66 0%,#092747 55%,#061B33 100%);box-shadow:0 10px 28px rgba(9,39,71,.22)}
 .ev h1{margin:0;font:800 25px/1.12 var(--fh);letter-spacing:-.015em}
 .ev p{margin:6px 0 0;color:rgba(255,255,255,.82);font:500 14.5px/1.35 var(--fb)}
-.ev .st{display:flex;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
-.ev .st div{flex:1}.ev .st b{display:block;font:800 26px/1 var(--fh)}.ev .st small{display:block;margin-top:4px;color:rgba(255,255,255,.75);font:500 12.5px/1.2 var(--fb)}
+.ev .st{display:flex;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.ev .st div{flex:1}.ev .st b{display:block;font:800 24px/1 var(--fh)}.ev .st small{display:block;margin-top:4px;color:rgba(255,255,255,.75);font:500 12.5px/1.2 var(--fb)}
 .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
 .pipe div{position:relative;padding:10px 8px;border-radius:14px;background:#fff;border:1px solid var(--ln);text-align:center}
 .pipe b{display:block;font:800 21px/1 var(--fh)}.pipe small{display:block;margin-top:3px;font:600 12px/1.15 var(--fb);color:var(--mut)}
@@ -84,11 +84,11 @@ function rangeTxt(a,b){if(!a)return'';const A=new Date(a+'T12:00:00'),B=new Date
 function draw(){
   const d=D,c=d.counts||{},t=d.totals||{};
   $('#live').className='live'+(d.closed?' off':'');$('#live').lastChild.textContent=d.closed?'FINALIZADO':'EN VIVO';
-  const nets=[];if(t.ig)nets.push('Instagram '+fN(t.ig));[['tt','TikTok'],['fb','Facebook'],['yt','YouTube']].forEach(([k,l])=>{if(t.nets&&t.nets[k])nets.push(l+' '+fN(t.nets[k]))});
+  const nets=[];if(t.ig)nets.push('Instagram '+fN(t.ig));[['tt','TikTok'],['fb','Facebook'],['yt','YouTube']].forEach(([k,l])=>{if(t.nets&&t.nets[k])nets.push(l+' '+fN(t.nets[k]))});if(t.stv)nets.push('Historias '+fN(t.stv));
   const posts=d.posts||[],next=d.next||[];
   
   $('#m').innerHTML=`<section class="ev"><h1>${esc(d.emoji?d.emoji+' ':'')}${esc(d.name)}</h1><p>${esc(d.info||rangeTxt(d.from,d.to))}</p>
-  <div class="st"><div><b>${fN(t.views)}</b><small>vistas${nets.length>1?' en '+nets.length+' redes':' en Instagram'}</small></div><div><b>${c.pub||0}</b><small>publicados</small></div><div><b>${fN(t.shares)}</b><small>veces compartido</small></div></div></section>
+  <div class="st"><div><b>${fN(t.views)}</b><small>vistas en total</small></div><div><b>${c.pub||0}</b><small>publicados</small></div>${t.stories?`<div><b>${t.stories}</b><small>historias</small></div>`:''}<div><b>${fN(t.shares)}</b><small>compartidos</small></div></div></section>
   ${d.closed&&d.top?`<section class="card top"><h2>🏆 El que más pegó</h2><p class="big">${fN(d.top.views)} vistas</p><div class="row"><span class="ic">▶️</span><a class="tx" href="${esc(d.top.link)}" target="_blank" rel="noopener"><b>${esc(d.top.cap||'Publicación')}</b><small>${esc(dia(d.top.ts))}${d.top.shares?' · compartido '+fN(d.top.shares)+' veces':''}</small></a>${d.top.dl?dlb(d.top.dl,d.top.cap):''}</div></section>
   <section class="card cta"><h2>¿Repetimos en tu próximo torneo?</h2><p>Toca y te escribimos para armarlo juntos.</p><button id="nxt">🏆 Quiero el siguiente torneo</button><p class="msg" id="nms"></p></section>`:''}
   ${d.closed?'':`<div class="pipe"><div style="--c:#FFCB50"><b>${c.grab||0}</b><small>En edición</small></div><div style="--c:#37C7F6"><b>${c.ed||0}</b><small>Listos para salir</small></div><div style="--c:#22C55E"><b>${c.pub||0}</b><small>Publicados</small></div></div>`}
